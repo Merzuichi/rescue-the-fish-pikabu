@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#082846" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <title>Спаси Рыбку — Rescue the Fish</title>
+    <!--
+      Pikabu Games / Playgama Bridge SDK (official unified SDK for games.pikabu.ru, VK, Yandex, Telegram, etc.):
+      Uncomment on production upload (or host playgama-bridge.js alongside index.html):
+      <script src="https://cdn.jsdelivr.net/gh/playgama/bridge@latest/dist/playgama-bridge.js"></script>
+
+      Direct single-portal SDK alternatives:
+      Yandex Games: <script src="https://yandex.ru/games/sdk/v2"></script>
+      Poki:         <script src="https://game-cdn.poki.com/scripts/v2/poki-sdk.js"></script>
+      CrazyGames:   <script src="https://sdk.crazygames.com/crazygames-sdk-v3.js"></script>
+    -->
+    <style>
+      /* Landscape-only: phones held upright get this screen, also while the game is still loading. */
+      #rotate-overlay {
+        position: fixed;
+        inset: 0;
+        z-index: 10000;
+        display: none;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 18px;
+        padding: 24px;
+        text-align: center;
+        color: #fff;
+        font-family: 'Baloo 2', 'Trebuchet MS', system-ui, sans-serif;
+        background: radial-gradient(circle at 50% 35%, #1b6fb5 0%, #0b3a6b 55%, #062246 100%);
+        touch-action: none;
+      }
+      @media (orientation: portrait) and (pointer: coarse) {
+        #rotate-overlay {
+          display: flex;
+        }
+      }
+      #rotate-overlay svg {
+        width: 132px;
+        height: 132px;
+        filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.35));
+      }
+      #rotate-overlay .rotate-phone {
+        transform-origin: 60px 60px;
+        animation: rtf-rotate 2.4s ease-in-out infinite;
+      }
+      #rotate-overlay h2 {
+        margin: 0;
+        font-size: 28px;
+        line-height: 1.15;
+        text-shadow: 0 3px 0 #0a2d55;
+      }
+      #rotate-overlay p {
+        margin: 0;
+        max-width: 280px;
+        font-size: 17px;
+        opacity: 0.85;
+      }
+      @keyframes rtf-rotate {
+        0%, 20% { transform: rotate(0deg); }
+        50%, 80% { transform: rotate(-90deg); }
+        100% { transform: rotate(0deg); }
+      }
+    </style>
+    <script type="module" crossorigin src="./assets/index-MwJV5FLF.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-Cwn6895-.css">
+  </head>
+  <body>
+    <div id="app">
+      <div id="game-wrapper">
+        <canvas id="game-canvas"></canvas>
+        <div id="ui-layer"></div>
+      </div>
+    </div>
+    <div id="rotate-overlay" role="alert">
+      <svg viewBox="0 0 120 120" aria-hidden="true">
+        <path d="M18 92a46 46 0 0 1 18-66" fill="none" stroke="#7fd3ff" stroke-width="6" stroke-linecap="round" />
+        <path d="M28 20l9 6-7 9" fill="none" stroke="#7fd3ff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" />
+        <g class="rotate-phone">
+          <rect x="40" y="18" width="40" height="84" rx="9" fill="#ffd54f" stroke="#0a2d55" stroke-width="5" />
+          <rect x="47" y="28" width="26" height="58" rx="3" fill="#29b6f6" />
+          <path d="M53 58q7-8 14 0q-7 8-14 0zm14 0l6-5v10z" fill="#ff8a3d" />
+          <circle cx="60" cy="94" r="3.5" fill="#0a2d55" />
+        </g>
+      </svg>
+      <h2 id="rotate-title">Поверните телефон</h2>
+      <p id="rotate-text">Игра работает только в горизонтальном режиме · Rotate your device to landscape</p>
+    </div>
+  </body>
+</html>
